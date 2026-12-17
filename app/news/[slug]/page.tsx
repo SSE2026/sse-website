@@ -1,9 +1,18 @@
 "use client";
 
 import { notFound, useParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/layout/header";
-import { getNewsBySlug } from "@/data/news";
+import {
+  getCategoryLabel,
+  getNewsBySlug,
+  getNewsContent,
+  getNewsExcerpt,
+  getNewsTitle,
+} from "@/data/news";
 import en from "@/messages/en.json";
 import zh from "@/messages/zh.json";
 import { resolveInitialLocale } from "@/lib/locale";
@@ -14,29 +23,6 @@ export default function NewsDetailClient() {
   const item = getNewsBySlug(slug);
 
   const [locale, setLocale] = useState<"en" | "zh">(() => resolveInitialLocale());
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-  // Default to a tall value so even before the first postMessage the
-  // full article is visible (article 22 is ~12000px tall).
-  const [iframeHeight, setIframeHeight] = useState(14000);
-
-  useEffect(() => {
-    function onMessage(event: MessageEvent) {
-      // Only trust messages from our own iframe.
-      const data = event.data;
-      if (
-        data &&
-        typeof data === "object" &&
-        data.type === "sse-article-height" &&
-        typeof data.height === "number" &&
-        data.height > 0 &&
-        data.height < 200000
-      ) {
-        setIframeHeight(Math.ceil(data.height));
-      }
-    }
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, []);
 
   if (!item) {
     notFound();
@@ -44,6 +30,11 @@ export default function NewsDetailClient() {
 
   const messages = { en, zh };
   const currentMessages = messages[locale];
+  const isZh = locale === "zh";
+  const title = getNewsTitle(item, locale);
+  const excerpt = getNewsExcerpt(item, locale);
+  const content = getNewsContent(item, locale);
+  const formattedDate = item.date.replace(/-/g, ".");
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -59,17 +50,70 @@ export default function NewsDetailClient() {
       {/* Spacer for fixed header (72px) */}
       <div className="h-[72px] flex-shrink-0" />
 
-      {/* Iframe with original article (proxied via /api/news/article).
-          Height is dynamically updated by the iframe via postMessage so the
-          full article (article 22 ≈ 12000px) is always visible. */}
-      <iframe
-        ref={iframeRef}
-        src={`/api/news/article?url=${encodeURIComponent(item.originalUrl)}`}
-        title={item.title}
-        className="w-full border-0 block"
-        style={{ height: `${iframeHeight}px`, display: 'block' }}
-        referrerPolicy="no-referrer-when-downgrade"
-      />
+      <main className="flex-1 bg-[#F7F8FA]">
+        <article className="mx-auto w-full max-w-[860px] px-6 py-10 lg:px-10 lg:py-16">
+          <Link
+            href="/news"
+            className="inline-flex items-center gap-2 text-[13px] text-[#6B7280] hover:text-[#111111] transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            {isZh ? "返回新闻中心" : "Back to News"}
+          </Link>
+
+          <div className="mt-8 flex items-center gap-3">
+            <span className="text-[12px] text-[#8A8F98]">{formattedDate}</span>
+            <span className="w-1 h-1 rounded-full bg-[#D1D5DB]" />
+            <span className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B7280]">
+              {getCategoryLabel(item.category, locale)}
+            </span>
+          </div>
+
+          <h1
+            className="mt-4 text-[26px] lg:text-[36px] font-medium leading-[1.35] text-[#111111]"
+            style={{
+              wordBreak: "keep-all",
+              overflowWrap: "break-word",
+              wordWrap: "break-word",
+            }}
+          >
+            {title}
+          </h1>
+
+          {excerpt && (
+            <p className="mt-5 text-[15px] lg:text-[16px] leading-[1.8] text-[#4B5563]">
+              {excerpt}
+            </p>
+          )}
+
+          <div className="relative mt-8 h-[240px] w-full overflow-hidden rounded-[6px] bg-[#F4F5F7] lg:h-[420px]">
+            <Image
+              src={item.image}
+              alt={title}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 860px"
+              className="object-contain"
+            />
+          </div>
+
+          <div className="mt-10 rounded-[8px] border border-[#E5E7EB] bg-white px-6 py-8 lg:px-12 lg:py-12">
+            <div
+              className="text-[16px] leading-[1.9] text-[#374151] [&_p]:mb-5 [&_p:last-child]:mb-0"
+              dangerouslySetInnerHTML={{ __html: content }}
+            />
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/news"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0F] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1F1F2A]"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              {isZh ? "返回新闻中心" : "Back to News"}
+            </Link>
+          </div>
+        </article>
+      </main>
     </div>
   );
 }
