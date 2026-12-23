@@ -98,7 +98,7 @@ export default function NewsDetailClient() {
 
           <div className="mt-10 rounded-[8px] border border-[#E5E7EB] bg-white px-6 py-8 lg:px-12 lg:py-12">
             <div
-              className="text-[16px] leading-[1.9] text-[#374151] [&_p]:mb-5 [&_p:last-child]:mb-0"
+              className="text-[16px] leading-[1.9] text-[#374151] [&_p]:mb-5 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-[#111111] [&_h2]:mb-4 [&_h2]:mt-9 [&_h2]:text-[19px] [&_h2]:font-semibold [&_h2]:leading-[1.5] [&_h2]:text-[#111111] lg:[&_h2]:text-[21px] [&_h3]:mb-3 [&_h3]:mt-6 [&_h3]:text-[17px] [&_h3]:font-semibold [&_h3]:text-[#111111] [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mb-1.5 [&_a]:text-[#155EEF] [&_a]:underline [&_figure]:my-7 [&_figure]:overflow-hidden [&_figure]:rounded-[6px] [&_figure]:border [&_figure]:border-[#E5E7EB] [&_figure]:bg-[#F7F8FA] [&_figure_img]:h-auto [&_figure_img]:w-full [&_table]:my-6 [&_table]:w-full [&_table]:border-collapse [&_table]:text-[14px] [&_td]:border [&_td]:border-[#E5E7EB] [&_td]:px-3 [&_td]:py-2 [&_td]:align-top [&_th]:border [&_th]:border-[#E5E7EB] [&_th]:px-3 [&_th]:py-2"
               dangerouslySetInnerHTML={{ __html: content }}
             />
           </div>
