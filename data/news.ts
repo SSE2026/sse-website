@@ -19,6 +19,20 @@ export interface NewsItem {
 
 export const newsItems: NewsItem[] = [
   {
+    id: 23,
+    slug: "pingshan-high-growth-enterprise",
+    date: "2026-12-21",
+    category: "COMPANY",
+    title: "喜报｜深安锂能入选2026年度坪山区“聚龙领军人才”（D类）高成长性企业",
+    titleEn: "Congratulations | Swift Safe Energy Named in Pingshan District's 2026 Proposed List of High-Growth Enterprises under the \"Julong Leading Talent\" (Category D) Program",
+    excerpt: "深安锂能（深圳）科技有限公司入选2026年度坪山区新能源和智能网联汽车产业领域“聚龙领军人才”（D类）高成长性企业公示名单。",
+    excerptEn: "Swift Safe Energy (Shenzhen) Technology Co., Ltd. was named in Pingshan District's 2026 public notice of high-growth enterprises under the \"Julong Leading Talent\" (Category D) program for new energy and intelligent connected vehicles.",
+    content: newsArticles["pingshan-high-growth-enterprise"].zh,
+    contentEn: newsArticles["pingshan-high-growth-enterprise"].en,
+    image: "/images/news/pingshan-high-growth-enterprise.jpg",
+    originalUrl: "http://www.ssebatt.com/page123?article_id=23",
+  },
+  {
     id: 22,
     slug: "ai-electrochemistry",
     date: "2026-08-04",
